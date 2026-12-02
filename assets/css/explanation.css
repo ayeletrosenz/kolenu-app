@@ -20,7 +20,8 @@
   display: grid;
   gap: var(--s4);
   flex-shrink: 0;
-  padding: var(--s3) var(--margin) var(--s4);
+  /* The page scrolls until its last button sits 44px above the bottom, like the fixed buttons elsewhere. */
+  padding: var(--s3) var(--margin) 44px;
 }
 
 .guide-art {

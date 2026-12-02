@@ -77,15 +77,13 @@ SUMMARY = shell("סיכום ההצבעה · טיוטה", f"""    <main class="sc
         </div>
         <h1 class="v-title">סיכום ההצבעה</h1>
       </header>
+      <p class="s-left" aria-live="polite"></p>
       <div class="s-head" aria-hidden="true">
         <span>תחום</span><span>קולות</span><span>אסימונים</span>
       </div>
       <ul class="s-list" tabindex="0" aria-label="קולות ואסימונים לפי תחום"></ul>
-      <footer class="dock dock--dock">
-{WALLET}
-        <div class="dock-actions">
-          <a class="dock-next s-send" href="../received.html">אישור ושליחה</a>
-        </div>
+      <footer class="footer">
+        <a class="primary s-send" href="../received.html">אישור ושליחה</a>
       </footer>
     </main>
     <div class="sheet-scrim s-confirm" hidden>

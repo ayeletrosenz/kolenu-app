@@ -6,8 +6,8 @@ back.addEventListener('click', (e) => {
   if (history.length > 1) { e.preventDefault(); history.back(); }
 });
 
-const renderWallet = createWallet(document.querySelector('.wallet'));
-renderWallet();
+const tokensLeft = left();
+document.querySelector('.s-left').textContent = `נותרו ${tokensLeft} מתוך ${BUDGET} ${tokensWord(tokensLeft)}`;
 
 const totalVotes = votes.reduce((total, count) => total + count, 0);
 const summary = document.querySelector('.v--summary');

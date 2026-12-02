@@ -115,7 +115,7 @@
   z-index: 5;
   margin-top: auto;
   background: var(--ink);
-  padding: var(--s3) var(--margin) 28px;
+  padding: var(--s3) var(--margin) 44px;
 }
 .dock--dock .wallet { padding-bottom: var(--s4); }
 .dock--dock .dock-reset { border: 1.5px solid var(--paper); color: var(--paper); }
@@ -127,7 +127,7 @@
   bottom: 0;
   z-index: 5;
   margin-top: auto;
-  padding: var(--s2) var(--margin) 28px;
+  padding: var(--s2) var(--margin) 44px;
   pointer-events: none;
 }
 .dock--float > * { pointer-events: auto; }
@@ -250,8 +250,8 @@
   position: absolute;
   inset-inline: 0;
   top: calc(50% - 12px);
-  height: 232px;
-  margin-top: -116px;
+  height: 216px;
+  margin-top: -108px;
   will-change: transform;
   cursor: pointer;
 }
@@ -362,6 +362,16 @@
 
 /* ---------- ballot summary ---------- */
 .s-confirm { z-index: 6; }
+
+/* Tokens left, in one black line above the table. */
+.s-left {
+  flex-shrink: 0;
+  margin: 0 var(--margin) var(--s3);
+  padding: 12px var(--s2);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
 
 .v--summary .v-head,
 .s-head { flex-shrink: 0; }
