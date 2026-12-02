@@ -750,6 +750,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   min-height: 48px;
 }
 
+/* Button lifted clear of the phone's rounded bottom corners. */
+.privacy .footer { padding-bottom: 40px; }
+
 .id-form {
   display: flex;
   flex-direction: column;
@@ -1016,7 +1019,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   list-style: none;
 }
 
-[data-no-vote-note] .intro { padding-top: var(--s3); }
+/* Reading a topic from the ballot without having voted for it: a warning, styled like the locked note. */
+.warn-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.warn-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Ccircle cx='10' cy='10' r='9.25' stroke='%23FDFCFA' stroke-width='1.5'/%3E%3Crect x='9.1' y='4.6' width='1.8' height='7.2' fill='%23FDFCFA'/%3E%3Crect x='9.1' y='13.4' width='1.8' height='2' fill='%23FDFCFA'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 
 .subtopics li {
   position: relative;

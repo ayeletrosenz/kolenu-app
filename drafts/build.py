@@ -22,6 +22,7 @@ DRAFTS = [
 def shell(title, main, scripts, transition=False):
     transition_css = (
         '\n<link rel="stylesheet" href="../assets/css/topic-transition.css" media="(prefers-reduced-motion: no-preference)">'
+        '\n<link rel="expect" href="#page-ready" blocking="render">'
         if transition else ""
     )
     return f"""<!doctype html>
@@ -39,7 +40,7 @@ def shell(title, main, scripts, transition=False):
     <div class="home-indicator" aria-hidden="true"></div>
   </div>
 </div>
-{"".join(f'<script src="{s}"></script>' for s in scripts)}
+{"".join(f'<script src="{s}"></script>' for s in scripts)}{'<div id="page-ready" hidden></div>' if transition else ''}
 </body></html>"""
 
 

@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="styles.css?v=app-viewport">
   <script defer src="assets/js/app-viewport.js"></script>
   <link rel="stylesheet" href="assets/css/topic-transition.css" media="(prefers-reduced-motion: no-preference)">
+  <link rel="expect" href="#page-ready" blocking="render">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -15,7 +16,7 @@
   <div class="device">
     <span class="btn btn-power" aria-hidden="true"></span>
     <span class="btn btn-volume" aria-hidden="true"></span>
-    <div class="device-bezel">
+    <div class="device-bezel" style="--topic-accent: var(--pink)">
       <main class="screen">
         <header class="top influence-header" data-topic="housing" data-vote-reading>
           <a class="back" href="explanation-5.html#topic-housing" onclick="if (history.length > 1) { history.back(); return false; }">
@@ -26,10 +27,6 @@
             <h1 class="topic-count-title">דיור ופיתוח יישובים</h1>
           </div>
         </header>
-
-        <div data-no-vote-note hidden>
-          <p class="intro">לא נתתם קול לתחום הזה. תנו לו קול כדי לחלק את ההשפעה בין תתי־הנושאים.</p>
-        </div>
 
         <ul class="subtopics">
           <li>
@@ -59,5 +56,6 @@
   </div>
   <script src="drafts/ballot.js"></script>
   <script src="assets/js/topic-header.js"></script>
+  <div id="page-ready" hidden></div>
 </body>
 </html>

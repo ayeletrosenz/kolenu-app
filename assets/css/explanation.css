@@ -49,7 +49,7 @@
 }
 .guide-art-bleed--flying .guide-art {
   height: calc(var(--guide-art-height) - 76px);
-  margin-inline-start: -12px;
+  margin-inline-start: -27px;
 }
 
 .guide-art--branch {
@@ -58,10 +58,16 @@
   margin-inline: -4px;
 }
 
-.guide-term { white-space: nowrap; }
+/* Key terms: icon first, then the word in extra bold. */
+.guide-nowrap { white-space: nowrap; }
+.guide-nowrap .guide-term { margin-inline-start: 3px; }
+.guide-term {
+  font-weight: 800;
+  white-space: nowrap;
+}
 .guide-term svg {
-  margin-inline: 2px;
-  vertical-align: middle;
+  margin-inline-end: 5px;
+  vertical-align: -3px;
 }
 
 .guide-section {
@@ -75,8 +81,17 @@
   font-weight: 800;
 }
 
-.guide .cost-rows { margin-block: var(--s1); }
-.guide .cost-row { align-items: stretch; }
+/* A title sits further from its body than paragraphs sit from each other. */
+.guide-section h2 + * { margin-top: var(--s1); }
+
+.guide .cost-rows {
+  display: grid;
+  gap: calc(5 * var(--u));
+  margin-block: var(--s4);
+  border: 0;
+}
+.guide .cost-row { align-items: stretch; padding-block: 0; border: 0; }
+.guide .cost-side span { line-height: 24px; }
 .guide .cost-side > div { margin-block: auto; }
 .guide .cost-arrow { align-self: center; }
 .guide .tokens { --t: 26px; }
@@ -117,4 +132,4 @@
   height: 14px;
 }
 
-.guide-end { padding-top: var(--s1); }
+.guide-end { padding-top: 0; }

@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="styles.css?v=app-viewport">
   <script defer src="assets/js/app-viewport.js"></script>
   <link rel="stylesheet" href="assets/css/topic-transition.css" media="(prefers-reduced-motion: no-preference)">
+  <link rel="expect" href="#page-ready" blocking="render">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -15,7 +16,7 @@
   <div class="device">
     <span class="btn btn-power" aria-hidden="true"></span>
     <span class="btn btn-volume" aria-hidden="true"></span>
-    <div class="device-bezel">
+    <div class="device-bezel" style="--topic-accent: var(--lime)">
       <main class="screen">
         <header class="top influence-header" data-topic="environment">
           <a class="back" href="drafts/4-wheel.html" onclick="if (history.length > 1) { history.back(); return false; }">
@@ -100,5 +101,6 @@
   <script src="drafts/ballot.js"></script>
   <script src="assets/js/topic-header.js"></script>
   <script src="assets/js/influence.js"></script>
+  <div id="page-ready" hidden></div>
 </body>
 </html>

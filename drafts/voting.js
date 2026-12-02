@@ -215,12 +215,35 @@ const wheelLayout = () => {
     location.href = topicHref(Number(card.dataset.i));
   }
 
-  addEventListener('pageshow', () => {
-    const opened = stage.querySelector('.is-opening');
-    if (!opened) return;
-    opened.classList.remove('is-opening');
-    goTo(Math.round(pos));
+  /* The card ↔ topic-header morph needs the card named on both sides of the navigation.
+     The card is found from the topic page's URL, so it works from the card, from the
+     תתי־נושאים link, and when coming back. */
+  const cardFor = (url) => {
+    const slug = /topic-([a-z]+)/.exec(url || '')?.[1];
+    const i = TOPICS.findIndex((t) => t.slug === slug);
+    return i < 0 ? null : cards[i];
+  };
+  const markOpening = (card) => cards.forEach((c) => c.classList.toggle('is-opening', c === card));
+
+  addEventListener('pageswap', (e) => {
+    if (!e.viewTransition) return;
+    const card = cardFor(e.activation?.entry?.url);
+    if (!card) return;
+    cancelAnimationFrame(raf);
+    markOpening(card);
   });
+
+  addEventListener('pagereveal', (e) => {
+    const card = e.viewTransition && cardFor(window.navigation?.activation?.from?.url);
+    if (!card) { markOpening(null); return; }
+    const i = cards.indexOf(card);
+    pos = target = i;
+    place();
+    markOpening(card);
+    e.viewTransition.finished.finally(() => markOpening(null));
+  });
+
+  addEventListener('pageshow', () => goTo(Math.round(pos)));
 
   let startX = 0;
   let startY = 0;

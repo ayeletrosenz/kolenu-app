@@ -92,11 +92,17 @@ TOPICS = [
     ]),
 ]
 
+# Header colour per topic, as in drafts/ballot.js. Set in the HTML so the first frame
+# (the one the card-to-header animation captures) already has it.
+ACCENT = {"defense": "green", "homeland": "red", "health": "sky", "housing": "pink",
+          "religion": "purple", "education": "yellow", "economy": "orange", "culture": "teal",
+          "government": "blue", "environment": "lime", "welfare": "magenta", "transport": "brown"}
+
 BALLOT_SYMBOL = """  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="ballot" viewBox="0 0 24 24"><path fill="currentColor" d="M11 0H24V24H0V11H11Z M9 0V9H0Z"/></symbol>
   </svg>"""
 
-TRANSITION_CSS = '  <link rel="stylesheet" href="assets/css/topic-transition.css" media="(prefers-reduced-motion: no-preference)">'
+TRANSITION_CSS = '  <link rel="stylesheet" href="assets/css/topic-transition.css" media="(prefers-reduced-motion: no-preference)">\n  <link rel="expect" href="#page-ready" blocking="render">'
 BALLOT_BACK = 'onclick="if (history.length > 1) { history.back(); return false; }"'
 HEADER_SCRIPTS = """  <script src="drafts/ballot.js"></script>
   <script src="assets/js/topic-header.js"></script>"""
@@ -138,13 +144,9 @@ def page(slug, name, subs):
   <div class="device">
     <span class="btn btn-power" aria-hidden="true"></span>
     <span class="btn btn-volume" aria-hidden="true"></span>
-    <div class="device-bezel">
+    <div class="device-bezel" style="--topic-accent: var(--{ACCENT[slug]})">
       <main class="screen">
 {ballot_header(slug, name, reading=True)}
-
-        <div data-no-vote-note hidden>
-          <p class="intro">לא נתתם קול לתחום הזה. תנו לו קול כדי לחלק את ההשפעה בין תתי־הנושאים.</p>
-        </div>
 
         <ul class="subtopics">
 {items}
@@ -154,6 +156,7 @@ def page(slug, name, subs):
     </div>
   </div>
 {HEADER_SCRIPTS}
+  <div id="page-ready" hidden></div>
 </body>
 </html>
 """
@@ -190,7 +193,7 @@ def edit_page(slug, name, subs):
   <div class="device">
     <span class="btn btn-power" aria-hidden="true"></span>
     <span class="btn btn-volume" aria-hidden="true"></span>
-    <div class="device-bezel">
+    <div class="device-bezel" style="--topic-accent: var(--{ACCENT[slug]})">
       <main class="screen">
 {ballot_header(slug, name)}
 
@@ -227,6 +230,7 @@ def edit_page(slug, name, subs):
   </div>
 {HEADER_SCRIPTS}
   <script src="assets/js/influence.js"></script>
+  <div id="page-ready" hidden></div>
 </body>
 </html>
 """
