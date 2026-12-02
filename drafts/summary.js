@@ -7,7 +7,7 @@ back.addEventListener('click', (e) => {
 });
 
 const tokensLeft = left();
-document.querySelector('.s-left').textContent = `נותרו ${tokensLeft} מתוך ${BUDGET} ${tokensWord(tokensLeft)}`;
+document.querySelector('.s-left').textContent = `נותרו ${tokensLeft} מתוך ${BUDGET} אסימונים`;
 
 const totalVotes = votes.reduce((total, count) => total + count, 0);
 const summary = document.querySelector('.v--summary');
@@ -68,7 +68,7 @@ document.querySelector('.s-list').innerHTML = TOPICS.map((topic, i) => {
   return `<li class="s-row">
     <div class="s-topic">
       <span class="s-name">${topic.name}</span>
-      <div class="s-fill" role="meter" aria-label="חלק מסך הקולות" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${(share * 100).toFixed(1)}" style="--c:${topic.c}; --share:${share}"></div>
+      <div class="s-fill" role="meter" aria-label="חלק מסך הקולות" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${(share * 100).toFixed(1)}" style="--c:${topic.c}; --share:${share}; --i:${i}"></div>
     </div>
     ${num('ballot', count)}${num('token', count * count)}
   </li>`;

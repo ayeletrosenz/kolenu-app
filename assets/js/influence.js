@@ -35,9 +35,10 @@ if (locked) {
   document.querySelector('.reset').disabled = true;
   rows.forEach((row) => { row.querySelector('button.bar-pct').disabled = true; });
   const note = document.createElement('p');
-  note.className = 'locked-note';
+  note.className = 'locked-note warn-note';
   note.setAttribute('role', 'status');
-  note.textContent = 'לא נתתם קולות לתחום זה, ולכן אי אפשר לחלק את ההשפעה שלכם בין תתי־הנושאים. תנו לתחום לפחות קול אחד כדי לחלק את ההשפעה שלכם.';
+  note.innerHTML = '<span class="warn-icon" aria-hidden="true"></span><span></span>';
+  note.lastChild.textContent = 'לא נתתם קולות לתחום זה, ולכן אי אפשר לחלק את ההשפעה שלכם בין תתי־הנושאים. תנו לתחום לפחות קול אחד כדי לחלק את ההשפעה שלכם.';
   document.querySelector('.bars-head').before(note);
 }
 

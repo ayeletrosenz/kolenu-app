@@ -1,6 +1,6 @@
 /* Simulated face capture: the live preview is never recorded or sent. */
 /* Timeline after tapping התחלת צילום (ms from the previous step). */
-const GUIDE_MS = 1500;   /* oval + first cue appear, ring searching */
+const GUIDE_MS = 1100;   /* oval + first cue appear, ring searching */
 const LOCK1_MS = 1500;   /* face "found": ring locks */
 const CLOSE_MS = 1000;   /* second cue, oval grows, ring searching again */
 const LOCK2_MS = 1500;   /* face "found" again */
@@ -84,7 +84,7 @@ action.addEventListener('click', () => {
   setLock(null);
 
   later(GUIDE_MS, () => {
-    cue.textContent = 'הביטו למצלמה ומקמו את הפנים במסגרת';
+    cue.innerHTML = 'הביטו למצלמה<br>ומקמו את הפנים במסגרת';
     setState('guiding');
   });
 
@@ -101,7 +101,7 @@ action.addEventListener('click', () => {
   later(HOLD_MS, () => {
     video.pause();
     buzz();
-    statusText.innerHTML = 'בודקים את הזהות<br>שלכם…';
+    statusText.innerHTML = 'מוודאים את<br>הזהות שלכם…';
     setButton('נא להמתין…', { disabled: true });
     setState('verifying');
   });

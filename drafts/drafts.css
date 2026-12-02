@@ -38,7 +38,8 @@
   font-weight: 500;
 }
 /* NewFont Hebrew sits ~1.5px above the line-box centre (same as .back svg). */
-.price svg { flex-shrink: 0; transform: translateY(-2.5px); }
+.price svg { flex-shrink: 0; transform: translateY(-0.5px); }
+.price svg + span { margin-inline-start: -3px; }  /* the number sits closer to its token than the label does */
 
 .num { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
 .num b { font-weight: 800; }
@@ -368,8 +369,8 @@
   flex-shrink: 0;
   margin: 0 var(--margin) var(--s3);
   padding: 12px var(--s2);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--note);
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -423,6 +424,11 @@
   inset-inline-start: 0;
   width: calc(6px + (100% - 8px) * var(--share));
   background: var(--c);
+}
+/* On opening the summary, all bars grow together from their colour stripes. */
+@media (prefers-reduced-motion: no-preference) {
+  .s-fill { animation: s-grow 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) 0.15s both; }
+  @keyframes s-grow { from { width: 6px; } }
 }
 /* Icons stack in one column; each number sits right after its icon. */
 .s-row .num { justify-content: flex-start; font-size: 18px; }

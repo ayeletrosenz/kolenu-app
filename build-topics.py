@@ -191,6 +191,7 @@ def edit_page(slug, name, subs):
   <link rel="apple-touch-icon" href="assets/illustrations/app-icon-180.png">
   <link rel="stylesheet" href="styles.css?v=app-viewport">
   <script defer src="assets/js/app-viewport.js"></script>
+  <link rel="stylesheet" href="assets/css/micro.css">
 {TRANSITION_CSS}
 </head>
 <body>
@@ -235,6 +236,7 @@ def edit_page(slug, name, subs):
   </div>
 {HEADER_SCRIPTS}
   <script src="assets/js/influence.js"></script>
+  <script src="assets/js/micro.js"></script>
   <div id="page-ready" hidden></div>
 </body>
 </html>

@@ -8,7 +8,7 @@ const appRoot = new URL('../', document.currentScript.src);
 /* ---------- shared pieces ---------- */
 const priceHTML = (i, withIcon = true) =>
   canAdd(i)
-    ? `<span class="price">הקול הבא: ${nextPrice(i)} ${tokensWord(nextPrice(i))}${withIcon ? ` ${icon('token', 14)}` : ''}</span>`
+    ? `<span class="price" aria-label="עלות הקול הבא: ${nextPrice(i)} ${tokensWord(nextPrice(i))}">עלות הקול הבא:${withIcon ? icon('token', 14) : ''}<span>${nextPrice(i)}</span></span>`
     : `<span class="price price--short">אין מספיק אסימונים לקול הבא</span>`;
 
 const stepperHTML = (i, size = 'm') =>
