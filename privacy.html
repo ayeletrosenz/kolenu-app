@@ -14,7 +14,7 @@
     <div class="device-bezel">
       <main class="screen privacy">
         <header class="top">
-          <a class="back privacy-back" href="landing.html">
+          <a class="back privacy-back" href="./">
             <svg width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden="true"><path d="M2 1.5L8.5 8L2 14.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg>
             <span>חזרה</span>
           </a>
@@ -31,7 +31,7 @@
           <div class="fields">
             <label class="field">
               <span>מספר תעודת זהות<small>(כולל ספרת ביקורת)</small></span>
-              <input type="text" inputmode="numeric" autocomplete="username" maxlength="9" dir="ltr">
+              <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="username" maxlength="9" dir="ltr">
             </label>
             <label class="field">
               <span>סיסמה</span>
@@ -55,7 +55,7 @@
       document.querySelector('.privacy-back').href = 'explanation-1.html#guide-end';
     }
 
-    /* Mock: any input is accepted. */
+    /* Mock: no credentials are verified. */
     document.getElementById('id-form').addEventListener('submit', (e) => {
       e.preventDefault();
       location.href = 'selfie.html';

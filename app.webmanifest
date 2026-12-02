@@ -4,7 +4,7 @@
   "short_name": "קולנו",
   "lang": "he",
   "dir": "rtl",
-  "start_url": "./landing.html",
+  "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "background_color": "#6BCDF2",

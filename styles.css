@@ -9,17 +9,17 @@
   --ink: #292929;
   --paper: #FDFCFA;
   --orange: #FF8931;
-  --pink: #FF52B9;
+  --pink: #FF94D4;
   --yellow: #FFCB41;
   --sky: #6BCDF2;
   --lime: #ACD451;
-  --teal: #29AEA1;
-  --red: #E84A4D;
-  --purple: #9B6DDD;
-  --green: #429F6B;
-  --blue: #425FCD;
-  --magenta: #B84FA8;
-  --brown: #966A52;
+  --teal: #00A8AD;
+  --red: #FF5255;
+  --purple: #B46FF8;
+  --green: #32A646;
+  --blue: #568CFF;
+  --magenta: #FF3DAE;
+  --brown: #C48059;
 
   /* Grid: 410px screen, 24px side margins, 4 columns, 16px gutters.
      Vertical rhythm on an 8px unit. */
@@ -51,8 +51,8 @@ body {
   --preview-left: max(16px, env(safe-area-inset-left, 0px));
 
   font-family: "NewFont", "Heebo", system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 17px;
+  line-height: 26px;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -66,6 +66,10 @@ body {
 }
 
 h1, h2, p, ul { margin: 0; padding: 0; }
+
+/* Line breaks: headings split into even lines; running text never ends on a lone word. */
+h1, h2, .wordmark, .bar-name > span, .guide-topics a { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
@@ -798,7 +802,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .field small {
   margin-inline-start: 6px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 400;
 }
 
@@ -892,8 +896,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   margin-top: calc(2 * var(--u));
   min-height: 48px;
   color: var(--paper);
-  font-size: 16px;
-  line-height: 22px;
+  font-size: 17px;
+  line-height: 24px;
   font-weight: 500;
   text-align: center;
 }
@@ -995,8 +999,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .selfie-privacy {
   padding: calc(2 * var(--u)) var(--margin) 0;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 15px;
+  line-height: 22px;
 }
 
 .selfie-action:disabled {
