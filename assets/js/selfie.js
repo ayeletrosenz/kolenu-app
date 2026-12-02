@@ -1,7 +1,7 @@
 /* Simulated face capture: the live preview is never recorded or sent. */
 /* Timeline after tapping התחלת צילום (ms from the previous step). */
 const GUIDE_MS = 1500;   /* oval + first cue appear, ring searching */
-const LOCK1_MS = 2500;   /* face "found": ring locks */
+const LOCK1_MS = 1500;   /* face "found": ring locks */
 const CLOSE_MS = 1000;   /* second cue, oval grows, ring searching again */
 const LOCK2_MS = 1500;   /* face "found" again */
 const HOLD_MS = 1200;    /* orange progress traces the ring */

@@ -277,6 +277,47 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* NewFont's Hebrew has no descenders, so the letters sit 1.5px above the line-box centre. */
 .back svg { flex-shrink: 0; transform: translateY(-1.5px); }
 
+/* Back is the chevron alone. The word stays in the markup for screen readers only,
+   and the tap area stays a full 48px square. */
+.back { min-width: calc(6 * var(--u)); }
+.back-bar-holder {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  height: 0;
+}
+.back-bar {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: calc(6 * var(--u));
+  padding-inline: var(--margin);
+  /* Same colour as the status bar above it, so the two read as one strip. */
+  background: var(--topic-accent, var(--screen-edge, var(--paper)));
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform 0.2s ease, visibility 0s 0.2s;
+}
+.back-bar.is-shown {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.2s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .back-bar, .back-bar.is-shown { transition: none; }
+}
+
+.back span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .topic-title {
   padding-top: calc(3 * var(--u));
   font-size: 34px;
@@ -706,6 +747,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 .bar-desc[hidden] { display: none; }
+.bars--live .bar-desc { cursor: pointer; }
 
 .sheet-scrim {
   position: absolute;

@@ -128,6 +128,9 @@ rows.forEach((row, i) => {
     desc.hidden = !open;
   }
 
+  /* Tapping the open description folds it back up. */
+  desc.addEventListener('click', toggle);
+
   nameBtn.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggle(); }
   });

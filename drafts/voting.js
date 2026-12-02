@@ -154,7 +154,9 @@ const wheelLayout = () => {
   const TILT = 11;       /* degrees per step away from the front */
   const SKEW = [2.2, -1.6, 2.8, -2.4, 1.4, -2.6, 2, -1.8, 2.6, -1.4, 2.4, -2.2];  /* resting tilt of each card off the front */
   const faces = cards.map((c) => c.querySelector('.w-face'));
-  let pos = 5;           /* fractional position on the drum; unbounded, read modulo N */
+  /* A first visit opens on מדע, תרבות וספורט; returning visits restore the last card. */
+  const START = TOPICS.findIndex((t) => t.slug === 'culture');
+  let pos = START;       /* fractional position on the drum; unbounded, read modulo N */
   let target = pos;
   let raf = null;
 
@@ -322,7 +324,7 @@ const wheelLayout = () => {
   });
 
   const api = {
-    active: 5,
+    active: START,
     update() {
       cards.forEach((card, i) => { card.querySelector('.w-content').innerHTML = focusCardHTML(i); });
       place();

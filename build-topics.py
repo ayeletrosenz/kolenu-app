@@ -95,7 +95,7 @@ TOPICS = [
 # Header colour per topic, as in drafts/ballot.js. Set in the HTML so the first frame
 # (the one the card-to-header animation captures) already has it.
 ACCENT = {"defense": "green", "homeland": "red", "health": "sky", "housing": "pink",
-          "religion": "purple", "education": "yellow", "economy": "orange", "culture": "teal",
+          "religion": "orange", "education": "purple", "economy": "teal", "culture": "yellow",
           "government": "blue", "environment": "lime", "welfare": "magenta", "transport": "brown"}
 
 BALLOT_SYMBOL = """  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -105,7 +105,8 @@ BALLOT_SYMBOL = """  <svg width="0" height="0" style="position:absolute" aria-hi
 TRANSITION_CSS = '  <link rel="stylesheet" href="assets/css/topic-transition.css" media="(prefers-reduced-motion: no-preference)">\n  <link rel="expect" href="#page-ready" blocking="render">'
 BALLOT_BACK = 'onclick="if (history.length > 1) { history.back(); return false; }"'
 HEADER_SCRIPTS = """  <script src="drafts/ballot.js"></script>
-  <script src="assets/js/topic-header.js"></script>"""
+  <script src="assets/js/topic-header.js"></script>
+  <script src="assets/js/back-bar.js"></script>"""
 
 
 def ballot_header(slug, name, reading=False):
