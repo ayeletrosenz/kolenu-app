@@ -94,7 +94,7 @@ TOPICS = [
 
 # Header colour per topic, as in drafts/ballot.js. Set in the HTML so the first frame
 # (the one the card-to-header animation captures) already has it.
-ACCENT = {"defense": "green", "homeland": "red", "health": "sky", "housing": "pink",
+ACCENT = {"defense": "green", "homeland": "red", "health": "pink", "housing": "sky",
           "religion": "orange", "education": "purple", "economy": "teal", "culture": "yellow",
           "government": "blue", "environment": "lime", "welfare": "magenta", "transport": "brown"}
 
@@ -136,6 +136,8 @@ def page(slug, name, subs):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{name} · קולנו</title>
+  <link rel="icon" type="image/png" href="assets/illustrations/app-icon-192.png">
+  <link rel="apple-touch-icon" href="assets/illustrations/app-icon-180.png">
   <link rel="stylesheet" href="styles.css?v=app-viewport">
   <script defer src="assets/js/app-viewport.js"></script>
 {TRANSITION_CSS}
@@ -185,6 +187,8 @@ def edit_page(slug, name, subs):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{name} · חלוקת השפעה · קולנו</title>
+  <link rel="icon" type="image/png" href="assets/illustrations/app-icon-192.png">
+  <link rel="apple-touch-icon" href="assets/illustrations/app-icon-180.png">
   <link rel="stylesheet" href="styles.css?v=app-viewport">
   <script defer src="assets/js/app-viewport.js"></script>
 {TRANSITION_CSS}

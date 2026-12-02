@@ -478,7 +478,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .landing { background: var(--sky); }
 
 .wordmark {
-  padding: calc(6 * var(--u)) var(--margin) 0;
+  padding: calc(9 * var(--u)) var(--margin) 0;
   font-family: "Olfa", "NewFont", sans-serif;
   font-size: 120px;
   line-height: 104px;

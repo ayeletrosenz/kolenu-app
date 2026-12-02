@@ -6,8 +6,8 @@ const BUDGET = 50;
 const TOPICS = [
   { slug: 'defense', name: 'ביטחון', c: 'var(--green)' },
   { slug: 'homeland', name: 'ביטחון פנים וחירום', c: 'var(--red)' },
-  { slug: 'health', name: 'בריאות', c: 'var(--sky)' },
-  { slug: 'housing', name: 'דיור ופיתוח יישובים', c: 'var(--pink)' },
+  { slug: 'health', name: 'בריאות', c: 'var(--pink)' },
+  { slug: 'housing', name: 'דיור ופיתוח יישובים', c: 'var(--sky)' },
   { slug: 'religion', name: 'דת ומוסדות תורניים', c: 'var(--orange)' },
   { slug: 'education', name: 'חינוך והשכלה גבוהה', c: 'var(--purple)' },
   { slug: 'economy', name: 'כלכלה ותעסוקה', c: 'var(--teal)' },
