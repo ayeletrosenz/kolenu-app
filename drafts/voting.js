@@ -162,7 +162,7 @@ const wheelLayout = () => {
     `<div class="w-card" style="${topicStyle(i)}" data-i="${i}" role="option"><div class="w-face"><span class="w-label">${t.name}</span><div class="w-content"></div></div></div>`).join('')}</div>`;
   const stage = body.querySelector('.w-stage');
   const cards = [...stage.querySelectorAll('.w-card')];
-  const STRIP = 44;      /* visible band of each neighbouring card */
+  const STRIP = 42;      /* visible band of each neighbouring card */
   const TILT = 11;       /* degrees per step away from the front */
   const SKEW = [2.2, -1.6, 2.8, -2.4, 1.4, -2.6, 2, -1.8, 2.6, -1.4, 2.4, -2.2];  /* resting tilt of each card off the front */
   const faces = cards.map((c) => c.querySelector('.w-face'));

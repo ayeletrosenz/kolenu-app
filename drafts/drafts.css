@@ -240,7 +240,8 @@
   flex: 1;
   min-height: 408px;
   isolation: isolate;
-  margin: 0 var(--margin);
+  /* A little narrower than the text column, so the stack has air on both sides. */
+  margin: 0 calc(var(--margin) + 10px);
   touch-action: none;
   user-select: none;
   cursor: grab;
