@@ -138,7 +138,7 @@ def page(slug, name, subs):
   <title>{name} · קולנו</title>
   <link rel="icon" type="image/png" href="assets/illustrations/app-icon-192.png">
   <link rel="apple-touch-icon" href="assets/illustrations/app-icon-180.png">
-  <link rel="stylesheet" href="styles.css?v=app-viewport">
+  <link rel="stylesheet" href="styles.css?v=20261203">
   <script defer src="assets/js/app-viewport.js"></script>
 {TRANSITION_CSS}
 </head>
@@ -189,7 +189,7 @@ def edit_page(slug, name, subs):
   <title>{name} · קולנו</title>
   <link rel="icon" type="image/png" href="assets/illustrations/app-icon-192.png">
   <link rel="apple-touch-icon" href="assets/illustrations/app-icon-180.png">
-  <link rel="stylesheet" href="styles.css?v=app-viewport">
+  <link rel="stylesheet" href="styles.css?v=20261203">
   <script defer src="assets/js/app-viewport.js"></script>
   <link rel="stylesheet" href="assets/css/micro.css">
 {TRANSITION_CSS}

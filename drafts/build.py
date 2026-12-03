@@ -32,9 +32,9 @@ def shell(title, main, scripts, transition=False):
 <title>{title}</title>
 <link rel="icon" type="image/png" href="../assets/illustrations/app-icon-192.png">
 <link rel="apple-touch-icon" href="../assets/illustrations/app-icon-180.png">
-<link rel="stylesheet" href="../styles.css?v=app-viewport">
+<link rel="stylesheet" href="../styles.css?v=20261203">
 <script defer src="../assets/js/app-viewport.js"></script>
-<link rel="stylesheet" href="drafts.css?v=app-viewport">{transition_css}</head>
+<link rel="stylesheet" href="drafts.css?v=20261203">{transition_css}</head>
 <body>{SYMBOLS}
 <div class="device">
   <span class="btn btn-power" aria-hidden="true"></span><span class="btn btn-volume" aria-hidden="true"></span>
