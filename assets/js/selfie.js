@@ -99,7 +99,7 @@ function setButton(label, { disabled = false, done = false } = {}) {
 function verifying() {
   video.pause();
   buzz();
-  statusText.innerHTML = 'מוודאים את<br>הזהות שלכם…';
+  statusText.innerHTML = 'מאמתים את<br>הזהות שלכם…';
   setButton('נא להמתין…', { disabled: true });
   setState('verifying');
   at = 0;
