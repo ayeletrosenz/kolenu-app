@@ -10,6 +10,9 @@
   background: linear-gradient(to bottom, var(--sky) calc(100% - var(--guide-blue-cutoff)), transparent 0);
 }
 
+/* Title right under the back row, at the same height as the other screens. */
+.guide-header .top-row + h1 { margin-top: calc(-1 * var(--s2)); }
+
 .guide-header h1 {
   font-size: 34px;
   line-height: 40px;
@@ -33,7 +36,8 @@
 
 .guide-art--opening {
   justify-self: end;
-  margin-block-start: -12px;
+  /* Pulls Duchi up under the title; the blue band ends at the same point on his legs. */
+  margin-block-start: -24px;
 }
 
 .guide-art-bleed {
@@ -52,6 +56,9 @@
   height: calc(var(--guide-art-height) - 76px);
   margin-inline-start: -27px;
 }
+
+/* More air around the nest drawing, above and below. */
+.guide-art-bleed:has(.guide-art--branch) { margin-block: var(--s2); }
 
 .guide-art--branch {
   width: calc(100% + 8px);

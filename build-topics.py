@@ -174,8 +174,8 @@ def edit_page(slug, name, subs):
     share = 100 / len(subs)
     bars = "\n".join(
         f"""          <li class="bar" style="--pct: {share:.4f}">
+            <div class="bar-fill"></div>
             <div class="bar-row">
-              <div class="bar-fill"></div>
               <button class="bar-name" type="button" aria-expanded="false" aria-controls="desc-{k}"><span>{title}</span><span class="chev" aria-hidden="true"></span></button>
               <button class="bar-pct" type="button">{pct_label(share)}</button>
             </div>
@@ -186,7 +186,7 @@ def edit_page(slug, name, subs):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>{name} · חלוקת השפעה · קולנו</title>
+  <title>{name} · קולנו</title>
   <link rel="icon" type="image/png" href="assets/illustrations/app-icon-192.png">
   <link rel="apple-touch-icon" href="assets/illustrations/app-icon-180.png">
   <link rel="stylesheet" href="styles.css?v=app-viewport">
@@ -203,9 +203,12 @@ def edit_page(slug, name, subs):
       <main class="screen">
 {ballot_header(slug, name)}
 
+        <div class="vote-note">
+          <div><p class="locked-note warn-note" role="status"><span class="warn-icon" aria-hidden="true"></span><span>לא נתתם אף קול לתחום זה. תנו לו לפחות קול אחד כדי לחלק את ההשפעה שלכם בין תתי־הנושאים.</span></p></div>
+        </div>
+
         <section class="intro">
-          <p>גררו את הברים כדי לחלק את ההשפעה בין תתי־הנושאים. הסכום תמיד נשאר 100%.</p>
-          <p>אלה אחוזים מההשפעה שלכם בתוך התחום, ולא מתקציב המדינה. שינוי החלוקה אינו משנה את הקולות או את יתרת האסימונים.</p>
+          <p>גררו את הפסים בהתאם למידת ההשפעה שתרצו להעניק לכל תת־נושא.<br>החלוקה אינה משפיעה על הקולות או על יתרת האסימונים.</p>
         </section>
 
         <div class="bars-head">

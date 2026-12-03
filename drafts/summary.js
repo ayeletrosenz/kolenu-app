@@ -38,8 +38,8 @@ send.addEventListener('click', (e) => {
   } else {
     sendTitle.textContent = 'לשלוח את ההצבעה?';
     sendNote.textContent = remaining === 1
-      ? 'נשאר לכם אסימון אחד שאפשר להשתמש בו לפני השליחה.'
-      : `נשארו לכם ${remaining} אסימונים שאפשר להשתמש בהם לפני השליחה.`;
+      ? 'נשאר לכם אסימון אחד שניתן להשתמש בו לפני השליחה.'
+      : `נשארו לכם ${remaining} אסימונים שניתן להשתמש בהם לפני השליחה.`;
   }
   confirmation.hidden = false;
   summary.inert = true;

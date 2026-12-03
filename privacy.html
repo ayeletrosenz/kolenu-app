@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <title>ההצבעה שלכם חשאית · קולנו</title>
+  <title>הזדהות · שלב 1 · קולנו</title>
   <link rel="icon" type="image/png" href="assets/illustrations/app-icon-192.png">
   <link rel="apple-touch-icon" href="assets/illustrations/app-icon-180.png">
   <link rel="stylesheet" href="styles.css?v=app-viewport">
@@ -13,8 +13,9 @@
   <div class="device">
     <span class="btn btn-power" aria-hidden="true"></span>
     <span class="btn btn-volume" aria-hidden="true"></span>
-    <div class="device-bezel">
+    <div class="device-bezel" style="--screen-edge: var(--sky)">
       <main class="screen privacy">
+        <div class="id-hero">
         <header class="top">
           <a class="back privacy-back" href="./">
             <svg width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden="true"><path d="M2 1.5L8.5 8L2 14.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg>
@@ -22,10 +23,14 @@
           </a>
         </header>
 
-        <h1 class="page-title">ההצבעה שלכם חשאית</h1>
+        <p class="step-label">שלב 1 מתוך 2</p>
+        <h1 class="page-title">הזדהות</h1>
+        <img class="id-hero-art" src="assets/illustrations/incognito-long.svg" width="872" height="1154" alt="">
+        </div>
 
         <section class="body-copy body-copy--tight">
-          <p>ההזדהות מאמתת את זכאותכם להצביע, והצבעתכם מוצפנת ונספרת לאחר שפרטי הזיהוי הופרדו ממנה.</p>
+          <p>ההצבעה שלכם חשאית.<br>
+            ההזדהות נועדה לוודא את זכאותכם להצביע. פרטי הזיהוי שלכם יופרדו מההצבעה.</p>
         </section>
 
         <form class="id-form" id="id-form" aria-labelledby="id-title">
@@ -35,19 +40,28 @@
               <span>מספר תעודת זהות<small>(כולל ספרת ביקורת)</small></span>
               <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="username" maxlength="9" dir="ltr">
             </label>
-            <label class="field">
-              <span>סיסמה</span>
-              <input type="password" autocomplete="current-password" dir="ltr">
-            </label>
+            <div class="field">
+              <div class="field-row">
+                <label for="id-password">סיסמה</label>
+                <button class="text-link" type="button">שכחתי סיסמה</button>
+              </div>
+              <input id="id-password" type="password" autocomplete="current-password" dir="ltr">
+            </div>
           </div>
-
-          <button class="text-link" type="button">שכחתי סיסמה</button>
 
           <footer class="footer">
             <button class="primary" type="submit">כניסה</button>
           </footer>
         </form>
       </main>
+      <div class="sheet-scrim forgot-sheet" hidden>
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
+          <h2 id="forgot-title">באסה חח</h2>
+          <div class="sheet-actions">
+            <button class="primary" type="button" data-action="close">סגירה</button>
+          </div>
+        </section>
+      </div>
       <div class="home-indicator" aria-hidden="true"></div>
     </div>
   </div>
@@ -56,6 +70,15 @@
     if (/\/explanation-[15]\.html(?:[?#]|$)/.test(document.referrer)) {
       document.querySelector('.privacy-back').href = 'explanation-1.html#guide-end';
     }
+
+    /* שכחתי סיסמה: a joke sheet for the prototype. */
+    const forgotBtn = document.querySelector('.field-row .text-link');
+    const forgot = document.querySelector('.forgot-sheet');
+    const closeForgot = () => { forgot.hidden = true; forgotBtn.focus(); };
+    forgotBtn.addEventListener('click', () => { forgot.hidden = false; forgot.querySelector('[data-action="close"]').focus(); });
+    forgot.querySelector('[data-action="close"]').addEventListener('click', closeForgot);
+    forgot.addEventListener('click', (e) => { if (e.target === forgot) closeForgot(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !forgot.hidden) closeForgot(); });
 
     /* Mock: no credentials are verified. */
     document.getElementById('id-form').addEventListener('submit', (e) => {

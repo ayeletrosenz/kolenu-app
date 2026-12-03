@@ -18,11 +18,8 @@ const stepperHTML = (i, size = 'm') =>
   `<button type="button" data-remove="${i}" aria-label="הסרת קול" ${votes[i] === 0 ? 'disabled' : ''}>` +
   `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17"/></svg></button></span>`;
 
-/* Topics with no votes open the read-only explanation from the ballot. */
-const topicHref = (i) => {
-  const page = votes[i] > 0 ? '-edit.html' : '.html?from=vote';
-  return new URL(`topic-${TOPICS[i].slug}${page}`, appRoot).href;
-};
+/* Every topic opens its page with − / + in the header: a list to read at 0 votes, bars to split from 1. */
+const topicHref = (i) => new URL(`topic-${TOPICS[i].slug}-edit.html`, appRoot).href;
 
 const subHTML = (i) =>
   `<a class="sub" href="${topicHref(i)}">תתי־נושאים</a>`;
@@ -78,7 +75,22 @@ screen.addEventListener('click', (e) => {
   }
 });
 
-document.querySelector('.dock-reset').addEventListener('click', () => change(() => { votes = votes.map(() => 0); }));
+/* Reset asks first, like איפוס on the influence pages. */
+const resetBtn = document.querySelector('.dock-reset');
+const resetSheet = document.querySelector('.v-reset');
+const closeReset = () => { resetSheet.hidden = true; resetBtn.focus(); };
+resetBtn.addEventListener('click', () => {
+  if (votes.every((v) => v === 0)) return;
+  resetSheet.hidden = false;
+  resetSheet.querySelector('.primary').focus();
+});
+resetSheet.querySelector('[data-action="confirm"]').addEventListener('click', () => {
+  change(() => { votes = votes.map(() => 0); });
+  closeReset();
+});
+resetSheet.querySelector('[data-action="cancel"]').addEventListener('click', closeReset);
+resetSheet.addEventListener('click', (e) => { if (e.target === resetSheet) closeReset(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !resetSheet.hidden) closeReset(); });
 document.querySelector('.dock-next').addEventListener('click', () => sessionStorage.setItem(SUMMARY_FROM_KEY, location.href));
 
 /* Help: the explanation's exits come back here (see assets/js/return.js). */
@@ -406,3 +418,15 @@ if (savedView) {
 }
 screen.addEventListener('click', (e) => { if (e.target.closest('a[href]')) saveView(); });
 addEventListener('pagehide', saveView);
+
+/* Votes can now change on a topic page too. When the browser brings this page back from its
+   cache, read them again before it shows (pagereveal comes before the first frame). */
+const syncVotes = () => {
+  const fresh = JSON.parse(sessionStorage.getItem(VOTES_KEY) || 'null');
+  if (!Array.isArray(fresh) || fresh.length !== N || fresh.every((v, i) => v === votes[i])) return;
+  votes = fresh;
+  layout.update();
+  renderWallet();
+};
+addEventListener('pagereveal', syncVotes);
+addEventListener('pageshow', syncVotes);

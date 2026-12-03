@@ -67,7 +67,17 @@ def page(title, layout, wallet):
           <a class="dock-next" href="summary.html">לסיכום ההצבעה</a>
         </div>
       </section>
-    </main>""", ["ballot.js", "voting.js"], transition=(layout == "wheel"))
+    </main>
+    <div class="sheet-scrim v-reset" hidden>
+      <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="vote-reset-title">
+        <h2 id="vote-reset-title">לאפס את ההצבעה?</h2>
+        <p>כל הקולות שנתתם יבוטלו, וכל 50 האסימונים יחזרו אליכם.</p>
+        <div class="sheet-actions">
+          <button class="primary" type="button" data-action="confirm">איפוס ההצבעה</button>
+          <button class="secondary secondary--outline" type="button" data-action="cancel">ביטול</button>
+        </div>
+      </section>
+    </div>""", ["ballot.js", "voting.js"], transition=(layout == "wheel"))
 
 
 SUMMARY = shell("סיכום ההצבעה · טיוטה", f"""    <main class="screen v v--summary">

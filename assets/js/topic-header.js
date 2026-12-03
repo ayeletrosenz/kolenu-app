@@ -6,6 +6,25 @@ const fromBallot = new URLSearchParams(location.search).get('from') === 'vote';
 
 topicHeader.closest('.device-bezel').style.setProperty('--topic-accent', topicColor);
 
+/* Card ↔ header animation with the voting wheel: hold the top strip plain while it runs
+   (styles in topic-transition.css). */
+const isWheel = (url) => /\/drafts\/4-wheel\.html/.test(url || '');
+const holdStrip = (transition) => {
+  document.documentElement.classList.add('vt-card');
+  transition.finished.finally(() => document.documentElement.classList.remove('vt-card'));
+};
+/* Arriving: the strip fills just as the card reaches the top (the card takes 200ms). */
+addEventListener('pagereveal', (e) => {
+  if (!e.viewTransition || !isWheel(window.navigation?.activation?.from?.url)) return;
+  holdStrip(e.viewTransition);
+  e.viewTransition.ready.then(() => {
+    setTimeout(() => document.documentElement.classList.remove('vt-card'), 140);
+  }, () => {});
+});
+addEventListener('pageswap', (e) => {
+  if (e.viewTransition && isWheel(e.activation?.entry?.url)) holdStrip(e.viewTransition);
+});
+
 if (!isTopicReading || fromBallot) {
   topicHeader.querySelector('.topic-count-row').insertAdjacentHTML('beforeend', countHTML(topicIndex, 'xl'));
 }
@@ -14,14 +33,6 @@ if (isTopicReading && fromBallot) {
   const back = topicHeader.querySelector('.back');
   back.href = 'drafts/4-wheel.html';
   back.querySelector('span').textContent = 'חזרה להצבעה';
-  // Shown when a topic is opened from the ballot without any votes for it.
-  if (votes[topicIndex] === 0) {
-    topicHeader.insertAdjacentHTML('afterend', `
-      <p class="locked-note warn-note">
-        <span class="warn-icon" aria-hidden="true"></span>
-        <span>לא נתתם אף קול לתחום זה. תנו לו לפחות קול אחד כדי לחלק את ההשפעה שלכם בין תתי־הנושאים.</span>
-      </p>`);
-  }
 }
 
 // Colours that read as one family. Neighbouring subtopics never get two of these,

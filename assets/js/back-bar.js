@@ -27,9 +27,17 @@
 
   const show = (on) => bar.classList.toggle('is-shown', on);
   let last = screen.scrollTop;
+  let height = screen.scrollHeight;
   screen.addEventListener('scroll', () => {
     const y = screen.scrollTop;
     const dy = y - last;
+    /* The page got shorter or taller (a description opened or closed) and the browser moved
+       the scroll to fit: that isn't the person scrolling, so the bar stays as it is. */
+    if (screen.scrollHeight !== height) {
+      height = screen.scrollHeight;
+      last = y;
+      return;
+    }
     if (y <= hiddenFrom()) show(false);
     else if (dy < -2) show(true);
     else if (dy > 2) show(false);

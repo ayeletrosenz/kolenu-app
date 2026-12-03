@@ -362,7 +362,7 @@
 .o-row[aria-current="true"] .o-track { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* ---------- ballot summary ---------- */
-.s-confirm { z-index: 6; }
+.s-confirm, .v-reset { z-index: 6; }
 
 /* Tokens left, in one black line above the table. */
 .s-left {

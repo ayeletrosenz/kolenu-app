@@ -21,26 +21,15 @@ labels.forEach((label) => labelObserver.observe(label));
 document.fonts.ready.then(() => labels.forEach(alignChevron));
 
 const n = rows.length;
+const bars = document.querySelector('.bars');
 const equal = () => rows.map(() => 100 / n);
 /* Each topic keeps its split for the session, so returning to it shows what was set before. */
 const KEY = `kolenu.influence:${location.pathname.split('/').pop()}`;
 const saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-/* Opened from a topic with no votes: the split is shown at 0% and can't be edited.
-   A saved split stays stored (it returns with the topic's first vote) but isn't shown as active. */
-const locked = votes[topicIndex] === 0;
-let values = locked ? rows.map(() => 0) : Array.isArray(saved) && saved.length === n ? saved : equal();
-
-if (locked) {
-  document.querySelector('.bars').classList.add('bars--locked');
-  document.querySelector('.reset').disabled = true;
-  rows.forEach((row) => { row.querySelector('button.bar-pct').disabled = true; });
-  const note = document.createElement('p');
-  note.className = 'locked-note warn-note';
-  note.setAttribute('role', 'status');
-  note.innerHTML = '<span class="warn-icon" aria-hidden="true"></span><span></span>';
-  note.lastChild.textContent = 'לא נתתם קולות לתחום זה, ולכן אי אפשר לחלק את ההשפעה שלכם בין תתי־הנושאים. תנו לתחום לפחות קול אחד כדי לחלק את ההשפעה שלכם.';
-  document.querySelector('.bars-head').before(note);
-}
+/* The split is kept even while the topic has no votes, so it comes back with the first vote. */
+let values = Array.isArray(saved) && saved.length === n ? saved : equal();
+/* No votes: the list reads like the explanation's topic page and can't be edited. */
+let locked = votes[topicIndex] === 0;
 
 const round1 = (v) => Math.round(v * 10) / 10;
 const num = (v) => {
@@ -50,7 +39,7 @@ const num = (v) => {
 const fmt = (v) => `${num(v)}%`;
 
 function render() {
-  if (!locked) sessionStorage.setItem(KEY, JSON.stringify(values));
+  sessionStorage.setItem(KEY, JSON.stringify(values));
   rows.forEach((row, i) => {
     row.style.setProperty('--pct', values[i]);
     const pct = row.querySelector('button.bar-pct');
@@ -83,8 +72,6 @@ rows.forEach((row, i) => {
   const nameBtn = row.querySelector('.bar-name');
   const desc = row.querySelector('.bar-desc');
 
-  slider.tabIndex = locked ? -1 : 0;
-  if (locked) slider.setAttribute('aria-disabled', 'true');
   slider.setAttribute('role', 'slider');
   slider.setAttribute('aria-valuemin', '0');
   slider.setAttribute('aria-valuemax', '100');
@@ -95,7 +82,7 @@ rows.forEach((row, i) => {
   let dragged = false;
 
   slider.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('input')) return;
+    if (locked || e.target.closest('input')) return;
     startX = e.clientX;
     base = values.slice();
     dragged = false;
@@ -106,17 +93,19 @@ rows.forEach((row, i) => {
     if (!base) return;
     if (!dragged && Math.abs(e.clientX - startX) < TAP_SLOP) return;
     dragged = true;
+    bars.classList.add('is-dragging');
     /* RTL: bars grow leftwards, so moving left increases the value. */
     const delta = ((startX - e.clientX) / slider.clientWidth) * 100;
     setValue(base, i, base[i] + delta);
   });
 
-  const end = () => { base = null; };
+  const end = () => { base = null; bars.classList.remove('is-dragging'); };
   slider.addEventListener('pointerup', end);
-  slider.addEventListener('pointercancel', () => { base = null; dragged = true; });
+  slider.addEventListener('pointercancel', () => { end(); dragged = true; });
 
   /* Pointer capture retargets the click to the row, so route taps by position. */
   slider.addEventListener('click', (e) => {
+    if (locked) return;
     if (dragged) { dragged = false; return; }
     const hit = document.elementsFromPoint(e.clientX, e.clientY);
     if (hit.some((el) => el.classList?.contains('bar-pct'))) startEdit(row, i);
@@ -124,6 +113,7 @@ rows.forEach((row, i) => {
   });
 
   function toggle() {
+    if (locked) return;
     const open = nameBtn.getAttribute('aria-expanded') !== 'true';
     nameBtn.setAttribute('aria-expanded', String(open));
     desc.hidden = !open;
@@ -216,4 +206,108 @@ sheet.querySelector('[data-action="cancel"]').addEventListener('click', closeShe
 sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
 
+/* ---------- Mode: no votes (reading list) or votes (bars) ---------- */
+const note = document.querySelector('.vote-note');
+const screenEl = document.querySelector('.screen');
+
+let shownLocked = null;
+function applyMode() {
+  locked = votes[topicIndex] === 0;
+  const changed = locked !== shownLocked;
+  shownLocked = locked;
+  bars.classList.toggle('bars--locked', locked);
+  screenEl.classList.toggle('is-reading', locked);
+  note.classList.toggle('is-gone', !locked);
+  note.setAttribute('aria-hidden', String(!locked));
+  resetBtn.disabled = locked;
+  rows.forEach((row) => {
+    const slider = row.querySelector('.bar-row');
+    const nameBtn = row.querySelector('.bar-name');
+    slider.tabIndex = locked ? -1 : 0;
+    slider.toggleAttribute('aria-disabled', locked);
+    row.querySelector('button.bar-pct').disabled = locked;
+    /* Reading: every description shows. Bars: they open one by one. */
+    if (!changed) return;
+    row.querySelector('.bar-desc').hidden = !locked;
+    if (locked) nameBtn.removeAttribute('aria-expanded');
+    else nameBtn.setAttribute('aria-expanded', 'false');
+  });
+}
+
+/* Names for the 0 ↔ 1 morph (styles.css), set only while it runs so they stay out of
+   the card ↔ header animation: each stripe grows into its bar. */
+function nameForMorph(on) {
+  const set = (el, id, cls) => {
+    el.style.viewTransitionName = on ? id : '';
+    el.style.viewTransitionClass = on && cls ? cls : '';
+  };
+  rows.forEach((row, i) => {
+    set(row, `sub-${i}`);
+    set(row.querySelector('.bar-fill'), `fill-${i}`);
+    set(row.querySelector('.bar-name > span'), `name-${i}`, 'name');
+    set(row.querySelector('.bar-desc'), `desc-${i}`, 'desc');
+    set(row.querySelector('.bar-pct'), `pct-${i}`, 'pct');
+    set(row.querySelector('.chev'), `chev-${i}`, 'pct');
+  });
+  set(note, 'vote-note');
+}
+
+/* ---------- Votes for this topic, right in the header ---------- */
+const count = document.querySelector('.influence-header .count');
+const stepper = document.createElement('div');
+stepper.className = 'topic-vote';
+stepper.setAttribute('role', 'group');
+stepper.setAttribute('aria-label', 'קולות לתחום');
+stepper.innerHTML = '<button type="button" data-add aria-label="הוספת קול">+</button>';
+count.replaceWith(stepper);
+stepper.append(count);
+stepper.insertAdjacentHTML('beforeend', '<button type="button" data-remove aria-label="הסרת קול">−</button>');
+const addBtn = stepper.querySelector('[data-add]');
+const removeBtn = stepper.querySelector('[data-remove]');
+
+function renderVotes() {
+  const v = votes[topicIndex];
+  count.querySelector('b').textContent = v;
+  count.setAttribute('aria-label', `${v} קולות`);
+  addBtn.disabled = 2 * v + 1 > left();
+  removeBtn.disabled = v === 0;
+}
+
+function changeVotes(step) {
+  const wasLocked = votes[topicIndex] === 0;
+  votes[topicIndex] = Math.max(0, votes[topicIndex] + step);
+  saveVotes();
+  const update = () => { renderVotes(); applyMode(); render(); };
+  const morph = wasLocked !== (votes[topicIndex] === 0);
+  if (!morph || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    update();
+    return;
+  }
+  const root = document.documentElement;
+  root.classList.add('vt-morph');
+  nameForMorph(true);
+  document.startViewTransition(update).finished.finally(() => {
+    root.classList.remove('vt-morph');
+    nameForMorph(false);
+  });
+}
+
+addBtn.addEventListener('click', () => { if (!addBtn.disabled) changeVotes(1); });
+removeBtn.addEventListener('click', () => { if (!removeBtn.disabled) changeVotes(-1); });
+
+/* First paint: no opening animations for descriptions or the note. */
+document.documentElement.classList.add('vt-morph');
+renderVotes();
+applyMode();
 render();
+requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('vt-morph')));
+
+/* Back to this page from the browser's cache: votes may have changed on the voting screen. */
+addEventListener('pageshow', (e) => {
+  if (!e.persisted) return;
+  const fresh = JSON.parse(sessionStorage.getItem(VOTES_KEY) || 'null');
+  if (Array.isArray(fresh) && fresh.length === N) votes = fresh;
+  renderVotes();
+  applyMode();
+  render();
+});

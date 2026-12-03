@@ -17,15 +17,16 @@
   .bars--live { interpolate-size: allow-keywords; }
   .bars--live .bar-desc {
     overflow: hidden;
-    transition: height 0.25s ease, padding-block 0.25s ease, opacity 0.2s ease, display 0.25s allow-discrete;
+    transition: height 0.25s ease, padding-block 0.25s ease, margin-top 0.25s ease, opacity 0.2s ease, display 0.25s allow-discrete;
   }
   .bars--live .bar-desc[hidden] {
     display: none;
     height: 0;
     padding-block: 0;
+    margin-top: 0;
     opacity: 0;
   }
   @starting-style {
-    .bars--live .bar-desc:not([hidden]) { height: 0; padding-block: 0; opacity: 0; }
+    .bars--live .bar-desc:not([hidden]) { height: 0; padding-block: 0; margin-top: 0; opacity: 0; }
   }
 }

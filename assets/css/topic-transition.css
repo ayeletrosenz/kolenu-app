@@ -19,6 +19,11 @@
   view-transition-name: topic-votes;
 }
 
+/* While the card grows into the header (or shrinks back), the phone's top strip stays plain;
+   it takes the topic colour only once the header is in place. */
+html.vt-card .device-bezel { --status-color: var(--paper); }
+html.vt-card .device-bezel::before { transition: none; }
+
 ::view-transition-group(*) {
   animation-duration: 200ms;
   animation-timing-function: ease-out;
