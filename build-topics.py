@@ -102,11 +102,11 @@ BALLOT_SYMBOL = """  <svg width="0" height="0" style="position:absolute" aria-hi
     <symbol id="ballot" viewBox="0 0 24 24"><path fill="currentColor" d="M11 0H24V24H0V11H11Z M9 0V9H0Z"/></symbol>
   </svg>"""
 
-TRANSITION_CSS = '  <link rel="stylesheet" href="assets/css/topic-transition.css" media="(prefers-reduced-motion: no-preference)">\n  <link rel="expect" href="#page-ready" blocking="render">'
+TRANSITION_CSS = '  <link rel="stylesheet" href="assets/css/topic-transition.css?v=20261203" media="(prefers-reduced-motion: no-preference)">\n  <link rel="expect" href="#page-ready" blocking="render">'
 BALLOT_BACK = 'onclick="if (history.length > 1) { history.back(); return false; }"'
-HEADER_SCRIPTS = """  <script src="drafts/ballot.js"></script>
-  <script src="assets/js/topic-header.js"></script>
-  <script src="assets/js/back-bar.js"></script>"""
+HEADER_SCRIPTS = """  <script src="drafts/ballot.js?v=20261203"></script>
+  <script src="assets/js/topic-header.js?v=20261203"></script>
+  <script src="assets/js/back-bar.js?v=20261203"></script>"""
 
 
 def ballot_header(slug, name, reading=False):
@@ -139,7 +139,7 @@ def page(slug, name, subs):
   <link rel="icon" type="image/png" href="assets/illustrations/app-icon-192.png">
   <link rel="apple-touch-icon" href="assets/illustrations/app-icon-180.png">
   <link rel="stylesheet" href="styles.css?v=20261203">
-  <script defer src="assets/js/app-viewport.js"></script>
+  <script defer src="assets/js/app-viewport.js?v=20261203"></script>
 {TRANSITION_CSS}
 </head>
 <body>
@@ -190,8 +190,8 @@ def edit_page(slug, name, subs):
   <link rel="icon" type="image/png" href="assets/illustrations/app-icon-192.png">
   <link rel="apple-touch-icon" href="assets/illustrations/app-icon-180.png">
   <link rel="stylesheet" href="styles.css?v=20261203">
-  <script defer src="assets/js/app-viewport.js"></script>
-  <link rel="stylesheet" href="assets/css/micro.css">
+  <script defer src="assets/js/app-viewport.js?v=20261203"></script>
+  <link rel="stylesheet" href="assets/css/micro.css?v=20261203">
 {TRANSITION_CSS}
 </head>
 <body>
@@ -238,8 +238,8 @@ def edit_page(slug, name, subs):
     </div>
   </div>
 {HEADER_SCRIPTS}
-  <script src="assets/js/influence.js"></script>
-  <script src="assets/js/micro.js"></script>
+  <script src="assets/js/influence.js?v=20261203"></script>
+  <script src="assets/js/micro.js?v=20261203"></script>
   <div id="page-ready" hidden></div>
 </body>
 </html>

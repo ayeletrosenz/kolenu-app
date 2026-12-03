@@ -21,9 +21,9 @@ DRAFTS = [
 
 def shell(title, main, scripts, transition=False):
     transition_css = (
-        '\n<link rel="stylesheet" href="../assets/css/topic-transition.css" media="(prefers-reduced-motion: no-preference)">'
+        '\n<link rel="stylesheet" href="../assets/css/topic-transition.css?v=20261203" media="(prefers-reduced-motion: no-preference)">'
         '\n<link rel="expect" href="#page-ready" blocking="render">'
-        '\n<link rel="stylesheet" href="../assets/css/micro.css">'
+        '\n<link rel="stylesheet" href="../assets/css/micro.css?v=20261203">'
         if transition else ""
     )
     return f"""<!doctype html>
@@ -33,7 +33,7 @@ def shell(title, main, scripts, transition=False):
 <link rel="icon" type="image/png" href="../assets/illustrations/app-icon-192.png">
 <link rel="apple-touch-icon" href="../assets/illustrations/app-icon-180.png">
 <link rel="stylesheet" href="../styles.css?v=20261203">
-<script defer src="../assets/js/app-viewport.js"></script>
+<script defer src="../assets/js/app-viewport.js?v=20261203"></script>
 <link rel="stylesheet" href="drafts.css?v=20261203">{transition_css}</head>
 <body>{SYMBOLS}
 <div class="device">
@@ -43,7 +43,7 @@ def shell(title, main, scripts, transition=False):
     <div class="home-indicator" aria-hidden="true"></div>
   </div>
 </div>
-{"".join(f'<script src="{s}"></script>' for s in scripts)}{'<script src="../assets/js/micro.js"></script>' if transition else ''}{'<div id="page-ready" hidden></div>' if transition else ''}
+{"".join(f'<script src="{s}"></script>' for s in scripts)}{'<script src="../assets/js/micro.js?v=20261203"></script>' if transition else ''}{'<div id="page-ready" hidden></div>' if transition else ''}
 </body></html>"""
 
 
