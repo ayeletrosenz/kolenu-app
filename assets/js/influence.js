@@ -127,7 +127,7 @@ rows.forEach((row, i) => {
   });
 
   row.querySelector('button.bar-pct').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); startEdit(row, i); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); startEdit(row, i, true); }
   });
 
   slider.addEventListener('keydown', (e) => {
@@ -143,7 +143,9 @@ rows.forEach((row, i) => {
   });
 });
 
-function startEdit(row, i) {
+/* fromKeys: opened with Enter/Space on the % button. Only then does focus go back to it when the edit
+   closes; after typing on a phone keyboard that would show the orange focus ring on the number. */
+function startEdit(row, i, fromKeys = false) {
   const btn = row.querySelector('button.bar-pct');
   if (!btn || locked) return;
 
@@ -164,7 +166,7 @@ function startEdit(row, i) {
   row.scrollIntoView({ block: 'center', behavior: 'smooth' });
 
   let done = false;
-  const finish = (commit) => {
+  const finish = (commit, refocus = false) => {
     if (done) return;
     done = true;
     if (commit) {
@@ -173,12 +175,12 @@ function startEdit(row, i) {
     }
     wrap.replaceWith(btn);
     render();
-    btn.focus({ preventScroll: true });
+    if (refocus && fromKeys) btn.focus({ preventScroll: true });
   };
 
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); finish(true); }
-    else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+    if (e.key === 'Enter') { e.preventDefault(); finish(true, true); }
+    else if (e.key === 'Escape') { e.preventDefault(); finish(false, true); }
   });
   input.addEventListener('blur', () => finish(true));
 }

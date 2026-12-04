@@ -21,9 +21,9 @@ DRAFTS = [
 
 def shell(title, main, scripts, transition=False):
     transition_css = (
-        '\n<link rel="stylesheet" href="../assets/css/topic-transition.css?v=20261203d" media="(prefers-reduced-motion: no-preference)">'
+        '\n<link rel="stylesheet" href="../assets/css/topic-transition.css?v=20261204a" media="(prefers-reduced-motion: no-preference)">'
         '\n<link rel="expect" href="#page-ready" blocking="render">'
-        '\n<link rel="stylesheet" href="../assets/css/micro.css?v=20261203d">'
+        '\n<link rel="stylesheet" href="../assets/css/micro.css?v=20261204a">'
         if transition else ""
     )
     return f"""<!doctype html>
@@ -32,9 +32,9 @@ def shell(title, main, scripts, transition=False):
 <title>{title}</title>
 <link rel="icon" type="image/png" href="../assets/illustrations/app-icon-192.png">
 <link rel="apple-touch-icon" href="../assets/illustrations/app-icon-180.png">
-<link rel="stylesheet" href="../styles.css?v=20261203d">
-<script defer src="../assets/js/app-viewport.js?v=20261203d"></script>
-<link rel="stylesheet" href="drafts.css?v=20261203d">{transition_css}</head>
+<link rel="stylesheet" href="../styles.css?v=20261204a">
+<script defer src="../assets/js/app-viewport.js?v=20261204a"></script>
+<link rel="stylesheet" href="drafts.css?v=20261204a">{transition_css}</head>
 <body>{SYMBOLS}
 <div class="device">
   <span class="btn btn-power" aria-hidden="true"></span><span class="btn btn-volume" aria-hidden="true"></span>
@@ -43,7 +43,7 @@ def shell(title, main, scripts, transition=False):
     <div class="home-indicator" aria-hidden="true"></div>
   </div>
 </div>
-{"".join(f'<script src="{s}"></script>' for s in scripts)}{'<script src="../assets/js/micro.js?v=20261203d"></script>' if transition else ''}{'<div id="page-ready" hidden></div>' if transition else ''}
+{"".join(f'<script src="{s}"></script>' for s in scripts)}{'<script src="../assets/js/micro.js?v=20261204a"></script>' if transition else ''}{'<div id="page-ready" hidden></div>' if transition else ''}
 </body></html>"""
 
 

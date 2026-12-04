@@ -402,7 +402,7 @@ Body:
 Login section, modelled on the real national identification system (ID + password):
 
 - Section heading: **התחברו למערכת ההזדהות הלאומית**
-- Field: **מספר תעודת זהות** with hint **(כולל ספרת ביקורת)** and a 9-dash placeholder
+- Field: **מספר תעודת זהות** with a 9-dash placeholder
 - Field: **סיסמה**
 - Link: **שכחתי סיסמה** (no destination)
 

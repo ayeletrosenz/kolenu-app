@@ -369,7 +369,7 @@
 .s-left {
   flex-shrink: 0;
   margin: 0 var(--margin) var(--s3);
-  padding: 12px var(--s2);
+  padding: 11px var(--s2);
   background: var(--note);
   color: var(--ink);
   font-weight: 700;
@@ -400,10 +400,14 @@
   scrollbar-width: none;
   list-style: none;
   margin: 0 var(--margin) var(--s1);
+  /* The rows read the list's height (cqh) to squeeze their padding until all of them fit. */
+  container-type: size;
 }
 .s-list:focus-visible { outline-offset: -3px; }
 .s-row {
-  padding-block: var(--s1);
+  /* 12 rows of 27px content + 1px border, plus the last border, is 337px; 2px spare so rounding
+     never leaves a 1px scroll. The padding shrinks from 8px down to 4px; only below that does the list scroll. */
+  padding-block: clamp(4px, (100cqh - 339px) / 24, var(--s1));
   border-top: 1px solid var(--ink);
 }
 .s-row:last-child { border-bottom: 1px solid var(--ink); }
