@@ -136,8 +136,8 @@ def page(slug, name, subs):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{name} · קולנו</title>
-  <link rel="icon" type="image/png" href="assets/illustrations/app-icon-192.png">
-  <link rel="apple-touch-icon" href="assets/illustrations/app-icon-180.png">
+  <link rel="icon" type="image/png" href="assets/illustrations/app-icon-192.png?v=20261204b">
+  <link rel="apple-touch-icon" href="assets/illustrations/app-icon-180.png?v=20261204b">
   <link rel="stylesheet" href="styles.css?v=20261204a">
   <script defer src="assets/js/app-viewport.js?v=20261204a"></script>
 {TRANSITION_CSS}
@@ -187,8 +187,8 @@ def edit_page(slug, name, subs):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{name} · קולנו</title>
-  <link rel="icon" type="image/png" href="assets/illustrations/app-icon-192.png">
-  <link rel="apple-touch-icon" href="assets/illustrations/app-icon-180.png">
+  <link rel="icon" type="image/png" href="assets/illustrations/app-icon-192.png?v=20261204b">
+  <link rel="apple-touch-icon" href="assets/illustrations/app-icon-180.png?v=20261204b">
   <link rel="stylesheet" href="styles.css?v=20261204a">
   <script defer src="assets/js/app-viewport.js?v=20261204a"></script>
   <link rel="stylesheet" href="assets/css/micro.css?v=20261204a">
