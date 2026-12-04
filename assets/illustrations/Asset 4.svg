@@ -146,6 +146,22 @@
     <clipPath id="clippath-11">
       <polygon class="cls-1" points="625.72 398.55 747.05 373.27 836.42 317.06 899.21 174.84 877.29 74.13 788.42 33.88 747.81 67.59 680.61 236.32 578.91 341.5 625.72 398.55"/>
     </clipPath>
+    <!-- The light stripes lie on a dark shape. Where a stripe ends exactly at the dark shape's edge
+         or at the wing's outline, phones blend the two soft edges into a thin grey line. edge-cut-N
+         removes the dark shape under the stripes only within 1 unit of those edges (edge-N);
+         everywhere else the stripes lie on the dark shape as drawn. -->
+    <mask id="edge-1" maskUnits="userSpaceOnUse" x="0.0" y="0.0" width="929.72" height="689.61">
+      <rect x="0.0" y="0.0" width="929.72" height="689.61" fill="#fff"/>
+      <path fill="#000" stroke="#fff" stroke-width="2" d="M754.99,484.09c25.2,9.14,107.45,55.35,107.45,55.35l41.9-21.41.59-19.09,24.8-18.76-13.15-16.91-118.8-12.45-42.78,33.27Z"/>
+      <path fill="none" stroke="#fff" stroke-width="2" d="M754.99,484.09c25.2,9.14,107.45,55.35,107.45,55.35l41.9-21.41.59-19.09,24.8-18.76-13.15-16.91-163.18-17.11,1.6,37.93Z"/>
+    </mask>
+    <mask id="edge-cut-1" maskUnits="userSpaceOnUse" x="0.0" y="0.0" width="929.72" height="689.61">
+      <rect x="0.0" y="0.0" width="929.72" height="689.61" fill="#fff"/>
+      <g mask="url(#edge-1)"><g stroke="#000" stroke-width="2" stroke-linejoin="round">
+          <polygon fill="#000" points="884.43 440.76 875.15 490.42 831.62 539.85 803.54 524.96 842.29 482.05 847.02 436.46 884.43 440.76"/>
+          <polygon fill="#000" points="825.4 433.98 819.5 471.57 791.94 510.04 741.68 485.79 760.08 436.41 825.4 433.98"/>
+        </g></g>
+    </mask>
   </defs>
   <g id="Layer_2-2" data-name="Layer 2">
     <g>
@@ -224,7 +240,7 @@
         </g>
       </g>
       <g>
-        <path class="cls-21" d="M754.99,484.09c25.2,9.14,107.45,55.35,107.45,55.35l41.9-21.41.59-19.09,24.8-18.76-13.15-16.91-118.8-12.45-42.78,33.27Z"/>
+        <path class="cls-21" mask="url(#edge-cut-1)" d="M754.99,484.09c25.2,9.14,107.45,55.35,107.45,55.35l41.9-21.41.59-19.09,24.8-18.76-13.15-16.91-118.8-12.45-42.78,33.27Z"/>
         <g class="cls-19">
           <polygon class="cls-3" points="884.43 440.76 875.15 490.42 831.62 539.85 803.54 524.96 842.29 482.05 847.02 436.46 884.43 440.76"/>
           <polygon class="cls-3" points="825.4 433.98 819.5 471.57 791.94 510.04 741.68 485.79 760.08 436.41 825.4 433.98"/>

@@ -7,19 +7,19 @@
       }
 
       .cls-2 {
-        fill: #f7f5f2;
+        fill: #FDFCFA;
       }
 
       .cls-3 {
-        fill: #f70;
+        fill: #FF8931;
       }
 
       .cls-4 {
-        fill: #7cddf7;
+        fill: #6BCDF2;
       }
 
       .cls-5 {
-        fill: #212121;
+        fill: #292929;
       }
 
       .cls-6 {
@@ -59,11 +59,11 @@
       }
 
       .cls-15 {
-        fill: #212121;
+        fill: #292929;
       }
 
       .cls-16 {
-        fill: #ff36ba;
+        fill: #FF3DAE;
       }
 
       .cls-17 {
